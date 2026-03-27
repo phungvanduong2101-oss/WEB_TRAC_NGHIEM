@@ -1,0 +1,74 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    title Kết quả chi tiết
+    link(
+        href="../../client/assets/css/style.css" 
+        rel="stylesheet"
+      ) 
+    link(
+        rel="stylesheet" 
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+        )
+    script(src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js")
+  body
+    // HEADER
+    include ../partials/header.pug 
+    main
+      .container-lam-bai
+        h2.title-lam-bai #{exam.title}
+        .info-lam-bai Thời gian: #{exam.duration_minutes} phút | Số câu: #{exam.total_questions}
+        .content-lam-bai
+          .pdf-box
+            .pdf-container(data-pdf=exam.pdf_url) 
+          .question-box
+            h3
+              | Kết quả phiếu trả lời
+            h4.score #{exam_attempt.score} / 10
+            #questionList.question-list
+              table.result-table
+                thead
+                  tr
+                    th Câu
+                    th Đáp án bạn chọn
+                    th Đáp án đúng
+                    th Trạng thái
+                tbody    
+                  - const answerKey = exam.answer_key.split('')
+                  - const userAnswers = exam_attempt.user_answers.split('') 
+                  each correct , i in answerKey  
+                    tr  
+                      // cột số câu
+                      td #{i+1} 
+                      // cột đáp án người dùng
+                      - const rawUser = userAnswers[i] 
+                      if rawUser === '*'   
+                        td.wrong-text - 
+                      else if rawUser === correct 
+                        td.correct-text #{rawUser} 
+                      else  
+                        td.wrong-text #{rawUser}  
+                      // cột đáp án đúng 
+                      td.correct-text #{correct} 
+                      //cột trạng thái 
+                      if rawUser === '*'
+                        td.wrong-text Sai
+                      else if rawUser === correct
+                        td.correct-text Đúng
+                      else
+                        td.wrong-text Sai                           
+            .result-actions
+              button.btn-back(onclick=`location.href='/all'`) Quay lại
+              button.btn-retry(onclick=`location.href='/lam-bai?examId=${exam_attempt.exam_id}'`) Làm lại
+              button.btn-report Báo lỗi
+      // POPUP BÁO LỖI
+      #reportModal.report-modal
+        .report-content
+          span#closeReport.close-btn ×
+          h3 Vui lòng ghi rõ lỗi bạn gặp phải
+          textarea#reason(placeholder="Ví dụ, câu 20 đáp án bị sai, đúng phải là C")
+          button.btn-send(type="button") Gửi 
+      // FOOTER 
+    include ../partials/footer.pug
+    script(src="../../client/assets/js/ket-qua-chi-tiet.js")

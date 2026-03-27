@@ -1,0 +1,8 @@
+#deleteModal.modal(style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);justify-content:center;align-items:center;z-index:10000;")
+            .modal-content(style="width:400px;background:#fff;padding:20px;border-radius:12px;box-shadow:0 15px 35px rgba(0,0,0,0.3);text-align:center;")
+                h3(style="margin-bottom:15px; color:#e74c3c;") Xác nhận xóa
+                p(style="margin-bottom:20px;")
+                    | Bạn có chắc chắn muốn xóa báo cáo này không?
+                div(style="display:flex; justify-content:center; gap:10px;")
+                    button#confirmDeleteBtn(style="background:#4CAF50;color:white;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;") Xóa
+                    button#cancelDeleteBtn(style="background:#e74c3c;color:white;border:none;padding:8px 14px; border-radius:6px;cursor:pointer;font-weight:bold;") Hủy

@@ -1,0 +1,59 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(
+      content="width=device-width, initial-scale=1.0" 
+      name="viewport"
+      )
+    title Đề thi all
+    link(
+      href="../../client/assets/css/style.css" 
+      rel="stylesheet"
+      ) 
+    link(
+      rel="stylesheet" 
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      )  
+    - const keyword = query.keyword || ""
+    - const subjectId = query.subjectId || ""
+    - const q = `&keyword=${keyword}`
+  body
+    // HEADER 
+    include ../partials/header.pug  
+    main
+      // EXAMS
+      section.exam-section
+        .section-header
+          h2 Đề ôn thi THPT Quốc Gia         
+          include ../partials/partials-de-thi-all/filterSubject.pug
+          div
+            input#input-search.input-tim-kiem(
+              placeholder="Nhập từ khóa..." 
+              type="search" 
+              name="q"
+              ) 
+            button#btn-search.nut-tim-kiem(type="button") Tìm
+        #examList.exam-list 
+            each exam in data.exams
+              .exam-card
+                h3= exam.title
+                p Môn: #{exam.Subject.name || "Không rõ"}
+                p Thời gian: #{exam.duration_minutes} phút
+                p Câu hỏi: #{exam.total_questions}
+                button.btn(onclick=`location.href='/lam-bai?examId=${exam.id}'`) Làm bài
+
+        if data.totalPages > 1
+                nav.pagination
+                  if data.currentPage > 1
+                    a.prev(href=`/all?page=${data.currentPage - 1}${q}`) Trước
+                  - for (var i = 1; i <= data.totalPages; i++)
+                    if i === data.currentPage
+                      span.page.current= i
+                    else
+                      a.page(href=`/all?page=${i}${q}`)= i
+                  if currentPage < totalPages
+                    a.next(href=`/all?page=${data.currentPage + 1}${q}`) Sau
+    // FOOTER  
+    include ../partials/footer.pug 
+    script(src="../../client/assets/js/de-thi-all.js")

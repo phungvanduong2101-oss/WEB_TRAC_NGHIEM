@@ -1,0 +1,72 @@
+//- views/admin/reports.pug
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        title Quản lý báo cáo
+        link(rel="stylesheet", href="/admin/assets/css/style.css")
+    body
+        - var page = 'reports'
+        .layout
+            include ../partials/sidebar-admin
+            .main
+                include ../partials/header-admin
+                .content-column
+                    .top-bar
+                        include ../partials/partialsReport/filterReport
+                    .table-wrapper
+                        table
+                            thead
+                                tr
+                                    th ID
+                                    th Mã người dùng
+                                    th Mã đề thi
+                                    th Nội dung
+                                    th Trạng thái
+                                    th Ngày tạo
+                                    th Thao tác
+                            tbody
+                                if !reports || reports.length === 0
+                                    tr
+                                        td(colspan="7" style="text-align:center; padding:16px; color:#666;")
+                                            | Không có báo cáo
+                                else
+                                    each report in reports
+                                        - const status = report.status || 'pending'
+                                        - const content = report.content || ''
+                                        - const shortContent = content.length > 20 ? content.slice(0, 20) + '...' : content
+
+                                        tr
+                                            td= report.id
+                                            td= report.user_id
+                                            td= report.exam_id
+                                            td(style="max-width:300px; word-break:break-word;")= shortContent
+
+                                            if status === 'resolved'
+                                                td
+                                                    span(style="background:green;color:white;padding:4px 8px;border-radius:12px;font-size:12px;") Đã xử lý
+                                            else
+                                                td
+                                                    span(style="background:orange;color:white;padding:4px 8px;border-radius:12px;font-size:12px;") Đang chờ xử lý
+
+                                            td   
+                                                = new Date(report.created_at).toLocaleString('vi-VN')
+
+                                            td
+                                                button(
+                                                    data-action="view"
+                                                    data-id=report.id
+                                                    style="background:#27AE60;color:white;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;margin-right:5px;"
+                                                ) Xem
+                                                button(
+                                                    data-action="delete"
+                                                    data-id=report.id
+                                                    style="background:#e74c3c;color:white;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;"
+                                                ) Xóa
+                        nav.pagination
+
+        include ../partials/partialsReport/detailFormReport.pug 
+
+        include ../partials/partialsReport/deleteFormReport.pug 
+        
+        script(src="/admin/assets/js/reports.js")

@@ -1,0 +1,54 @@
+#editExamModal.modal
+      .modal-content
+        h2(style="padding:15px;") Chỉnh sửa đề thi
+
+        .modal-body
+          // LEFT
+          .form-section
+            input#editExamId(type="hidden")
+
+            label Mã môn
+            select#editSubjectSelect
+
+            label Tiêu đề
+            input#editTitle(
+              type="text"
+            )
+
+            label File pdf
+            input#editPdfInput(
+              accept="application/pdf"
+              type="file"
+            )
+
+            label Số câu
+            input#editQuestionCount(
+              min="1"
+              type="number"
+            )
+
+            label Số phút
+            input#editMinutes(
+              type="number"
+            )
+
+            label Trạng thái
+            select#editStatus
+              option(value="published") Published
+              option(value="hidden") Hidden
+
+            label Đáp án
+            #editAnswerBox.answer-box
+
+            .modal-buttons(style="margin-top:15px;")
+              button#confirmEdit(
+                style="background:#4CAF50;color:white;border:none;padding:8px 14px;border-radius:4px;cursor:pointer;"
+              ) Cập nhật
+
+              button#cancelEdit(
+                style="background:#e74c3c;color:white;border:none;padding:8px 14px;border-radius:4px;cursor:pointer;margin-left:8px;"
+              ) Hủy
+
+          // RIGHT
+          .preview-section
+            iframe#editPdfPreview.pdf-preview

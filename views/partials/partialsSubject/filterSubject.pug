@@ -1,0 +1,67 @@
+div(
+  style="background:#F0F0F0; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); display:flex; flex-wrap:wrap; gap:15px; align-items:flex-end;"
+)
+
+  // Search
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Tìm kiếm
+    input#subjectSearch(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:180px;"
+      placeholder="Tên môn học..."
+      type="text" 
+      value=filter1.keyword || ''
+    )  
+
+  // Người tạo
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Người tạo
+    select#createdBy(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:170px;"
+    )
+      option(value="") Tất cả
+      each user in creator
+        option(
+          value=user.id
+          selected=(filter1.createdBy == user.id ? true : false)
+        ) #{user.id} - #{user.display_name}
+
+  // Date From
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Từ ngày
+    input#dateFrom(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc;"
+      type="date" 
+      value=filter1.dateFrom || ''
+    )
+
+  // Date To
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Đến ngày
+    input#dateTo(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc;"
+      type="date" 
+      value=filter1.dateTo || ''
+    )
+
+  // Sort
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Sắp xếp
+    select#sortSubject(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:170px;"
+    )
+      option(value="newest" selected=(filter1.sort == "newest" ? true : false)) Mới nhất
+      option(value="oldest" selected=(filter1.sort == "oldest" ? true : false)) Cũ nhất
+      option(value="name_asc" selected=(filter1.sort == "name_asc" ? true : false)) Tên A → Z
+      option(value="name_desc" selected=(filter1.sort == "name_desc" ? true : false)) Tên Z → A
+
+  // Buttons
+  div(style="display:flex; gap:10px;")
+    button#applySubjectFilter(
+      type="button"
+      style="padding:10px 15px; border:none; border-radius:6px; background:#007bff; color:white; font-weight:bold; cursor:pointer;"
+    ) Áp dụng
+
+    button#resetSubjectFilter(
+      type="button"
+      style="padding:10px 15px; border:none; border-radius:6px; background:#dc3545; color:white; font-weight:bold; cursor:pointer;"
+    ) Reset

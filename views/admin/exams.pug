@@ -1,0 +1,79 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    title Quản lý đề thi
+    link(
+      href="../../admin/assets/css/style.css" 
+      rel="stylesheet"
+    ) 
+    - const q = filter
+  body
+    .layout
+      // Sidebar
+      include ../partials/sidebar-admin.pug
+      // Main
+      .main
+        // Header
+        include ../partials/header-admin.pug
+        // Content
+        .content-column
+          // Search + Add
+          .top-bar
+            include ../partials/partialsExam/filterExam.pug
+            button#addButton(style="background:#4CAF50;color:white;border:none;padding:8px 14px;border-radius:4px;cursor:pointer;") Thêm
+          // Table
+          .table-wrapper
+            table
+              thead
+                tr
+                  th ID
+                  th Tiêu đề
+                  th Môn học
+                  th Trạng thái
+                  th Ngày tạo
+                  th Người tạo
+                  th Thao tác
+              tbody 
+                  if exams && exams.length > 0
+                    each item in exams
+                      - const isPublished = item.status === "published"
+                      - const statusStyle = isPublished ? "background:#22C55E;color:white;padding:4px 10px;border-radius:6px;font-size:13px;" : "background:#c62828;color:white;padding:4px 10px;border-radius:6px;font-size:13px;"
+                      tr
+                        td #{item.id}
+                        td #{item.title}
+                        td #{item.Subject ? item.Subject.name : "N/A"}
+                        td
+                          span(style=statusStyle) #{item.status === 'published' ? 'Pushlised' : 'Hidden'}
+                        td #{item.created_at ? new Date(item.created_at).toLocaleString("vi-VN") : ""}
+                        td #{item.created_by || ""}
+                        td
+                          button.btn-edit(data-id=item.id style="margin-right:5px;") Sửa
+                          button.btn-delete(data-id=item.id) Xóa
+                  else
+                    tr
+                      td(colspan="7" style="text-align:center; padding:20px; color:#999;") 
+                        i Không tìm thấy đề thi nào phù hợp
+            if totalPages > 1
+              nav.pagination
+                  if currentPage > 1
+                      a.prev(href=`/admin/exams?page=${currentPage - 1}&${q}`) Trước
+                  - for (var i = 1; i <= totalPages; i++)
+                      if i === currentPage
+                        span.page.current= i
+                      else
+                          a.page(href=`/admin/exams?page=${i}&${q}`)= i
+                  if currentPage < totalPages
+                      a.next(href=`/admin/exams?page=${currentPage + 1}&${q}`) Sau
+                  
+
+    // ================= MODAL THÊM ĐỀ THI =================
+    include ../partials/partialsExam/addFormExam.pug
+
+    // ================= MODAL XÁC NHẬN XÓA =================
+    include ../partials/partialsExam/deleteFormExam.pug
+             
+    // ================= MODAL EDIT ĐỀ THI =================
+    include ../partials/partialsExam/editFormExam.pug
+
+    script(src="/admin/assets/js/exams.js")

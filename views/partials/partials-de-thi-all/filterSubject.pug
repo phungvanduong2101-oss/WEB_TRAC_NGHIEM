@@ -1,0 +1,27 @@
+.subject-filter(
+  style="display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 25px;"
+)
+  a.filter-item(
+    href=`/all?keyword=${keyword}`
+    class=subjectId=="" ? "active" : ""
+    style=`display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+    background:${subjectId=="" ? "#2ECC71" : "#f3f4f6"};
+    color:${subjectId=="" ? "#fff" : "#333"};
+    border:1px solid ${subjectId=="" ? "#2ECC71" : "#e5e7eb"};
+    text-decoration:none;font-size:14px;`
+  )
+    | Tất cả
+    span(style="font-size:13px;opacity:0.8") (#{total || 0})
+  each subject in data1
+    if subject.totalExam > 0
+      - const active = subject.id == subjectId
+      a.filter-item(
+        href=`/all?keyword=${keyword}&subjectId=${subject.id}`
+        style=`display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+        background:${active ? "#2ECC71" : "#f3f4f6"};
+        color:${active ? "#fff" : "#333"};
+        border:1px solid ${active ? "#2ECC71" : "#e5e7eb"};
+        text-decoration:none;font-size:14px;`
+      )
+        | #{subject.name}
+        span(style="font-size:13px;opacity:0.8") (#{subject.totalExam})

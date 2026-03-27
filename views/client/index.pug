@@ -1,0 +1,71 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    title Ôn Thi Trắc Nghiệm
+    link(
+      href="../../client/assets/css/style.css" 
+      rel="stylesheet"
+      ) 
+    link(
+      rel="stylesheet" 
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      )
+  body 
+    include ../partials/header.pug
+    main
+      section.hero
+        .hero-text
+          h1 Ôn Tập Trắc Nghiệm
+          p
+            | Tổng hợp đề trắc nghiệm các môn cấp THPT
+            br
+            | Giúp học sinh ôn luyện hiệu quả cho các kỳ thi 
+          .hero-1
+            img(src="../../client/assets/img/avatar_1.webp")
+            img(src="../../client/assets/img/avatar_2.webp")
+            img(src="../../client/assets/img/avatar_3.webp")
+            p
+              | Đã có hơn
+              strong  3.000+ 
+              | học sinh đang dùng
+        .hero-img
+          img(
+            src="../../client/assets/img/thumb.webp" 
+            alt="study"
+            ) 
+      // EXAMS
+      section.exam-section
+        .section-header
+          h2 Đề ôn thi THPT Quốc Gia
+          a(
+            href="/all" 
+            style="text-decoration: none; color: #1FAA59;"
+            ) Xem tất cả
+        #examList.exam-list
+          for exam in data.exams.slice(0, 8)
+            .exam-card
+              h4 #{exam.title}
+              p Môn: #{exam.Subject.name}
+              p Thời gian: #{exam.duration_minutes} phút
+              p Câu hỏi: #{exam.total_questions}
+              button.btn(
+                type="button"
+                onclick=`location.href='/lam-bai?examId=${exam.id}'`
+              ) Làm ngay
+      section.class-section
+        .class-card
+          h3 Lớp 10
+          p Tổng hợp kiến thức Lớp 10, luyện đề theo chương.
+          button.btn(onclick="location.href='/all?keyword=lop 10'") Xem ngay
+        .class-card
+          h3 Lớp 11
+          p Ôn tập kiến thức Lớp 11, đề thi bám sát chương trình.
+          button.btn(onclick="location.href='/all?keyword=lop 11'") Xem ngay
+        .class-card
+          h3 Lớp 12
+          p Luyện đề THPT Quốc Gia, tổng hợp trọng tâm.
+          button.btn(onclick="location.href='/all?keyword=lop 12'") Xem ngay
+      // FOOTER 
+    include ../partials/footer.pug
+    script(src="../../client/assets/js/index.js")

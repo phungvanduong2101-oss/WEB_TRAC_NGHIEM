@@ -1,0 +1,21 @@
+header.header
+      .logo
+        | OnThi
+        span TracNghiem
+      nav 
+        a(href="/") Trang chủ
+        a(href="all") Đề thi THPT
+        a(href="/all?keyword=lop 12") Lớp 12
+        a(href="/all?keyword=lop 11") Lớp 11
+        a(href="/all?keyword=lop 10") Lớp 10
+      .auth
+        if user
+          .user-dropdown
+            img.user-avatar(src=user.avatar alt="avatar")
+            button.user-name(type="button", aria-haspopup="true", aria-expanded="false") #{user.name}
+            .dropdown-menu(role="menu")
+              a.dropdown-item(href="/profile") Hồ sơ
+              a.dropdown-item(href="/logout", role="menuitem") Đăng xuất
+        else
+          a.btn-outline(href="/login") Đăng nhập
+      script(src="../../client/assets/js/user-dropdown.js")

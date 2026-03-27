@@ -1,0 +1,61 @@
+//- views/admin/user.pug
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        title Quản lý người dùng
+        link(rel="stylesheet", href="/admin/assets/css/style.css")
+    body 
+        - var page = 'user' 
+        - const q = filter
+        .layout
+            include ../partials/sidebar-admin
+            .main
+                include ../partials/header-admin
+                .content-column 
+                    .top-bar
+                        include ../partials/partialsUser/filterUser
+                    .table-wrapper
+                        table
+                            thead
+                                tr 
+                                    th id
+                                    th Tên
+                                    th Email
+                                    th Role
+                                    th Ngày tạo 
+                                    th Trạng thái
+                                    th Thao tác
+                            tbody 
+                                 each user in users
+                                    - var statusStyle = user.status === "active" ? "background:#22c55e;color:white;padding:4px 10px;border-radius:6px;font-size:12px;" : "background:#ef4444;color:white;padding:4px 10px;border-radius:6px;font-size:12px;"
+                                    tr
+                                        td #{user.id}
+                                        td #{user.display_name}
+                                        td #{user.email}
+                                        td #{user.role}
+                                        td #{new Date(user.created_at).toLocaleString("vi-VN")}
+                                        td
+                                            span(style=statusStyle) #{user.status}
+                                        td
+                                            button.btn-edit Sửa
+                                            if user.status === "active"
+                                               button.btn-delete Khóa
+                                            else
+                                               button.btn-unlock(style="background:#3F74CC;color:white;padding:4px 10px;border-radius:6px;font-size:12px;") Mở khóa
+                        if totalPages > 1
+                                nav.pagination
+                                    if currentPage > 1
+                                        a.prev(href=`/admin/user?page=${currentPage - 1}&${q}`) Trước
+                                    - for (var i = 1; i <= totalPages; i++)
+                                        if i === currentPage
+                                          span.page.current= i
+                                        else
+                                           a.page(href=`/admin/user?page=${i}&${q}`)= i
+                                    if currentPage < totalPages
+                                        a.next(href=`/admin/user?page=${currentPage + 1}&${q}`) Sau
+        include ../partials/partialsUser/editFormUser.pug 
+
+        include ../partials/partialsUser/deleteFormUser.pug 
+
+        script(src="/admin/assets/js/user.js")

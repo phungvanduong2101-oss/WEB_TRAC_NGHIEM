@@ -1,0 +1,95 @@
+div(
+  style="background:#F0F0F0; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); display:flex; flex-wrap:wrap; gap:15px; align-items:flex-end;"
+)
+
+  // Search Title
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Tìm kiếm
+    input#examSearch(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:200px;"
+      placeholder="Tiêu đề đề thi..."
+      type="text" 
+      value=filter1.keyword || ''
+    ) 
+
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Người tạo
+    select#createdBy(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:170px;"
+    )
+      option(value="") -- Tất cả -- 
+      if creator && creator.length > 0
+        each admin in creator
+          option(
+            value=admin.id 
+            selected=(filter1.createdBy == admin.id ? true : false)
+          ) #{admin.display_name}
+       
+
+  // Subject
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Môn học
+    select#subjectFilter(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:180px;"
+    )
+      option(value="" selected=(filter1.subject=='') ) -- Tất cả -- 
+      if subject && subject.length > 0
+        each sub in subject
+          option(
+            value=sub.id 
+            selected=(filter1.subject == sub.id ? true : false)
+          ) #{sub.name}
+
+  // Status
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Trạng thái
+    select#statusFilter(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:160px;"
+    )
+      option(value="" selected=(filter1.status=='') ) -- Tất cả --
+      option(value="published" selected=(filter1.status=='published')) Published
+      option(value="hidden" selected=(filter1.status=='hidden')) Hidden
+
+  // Date From
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Từ ngày
+    input#dateFrom(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc;"
+      type="date"
+      value=filter1.dateFrom || ''
+    )
+
+  // Date To
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Đến ngày
+    input#dateTo(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc;"
+      type="date"
+      value=filter1.dateTo || ''
+    )
+
+  // Sort
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Sắp xếp
+    select#sortExam(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:170px;"
+    )
+      option(value="newest" selected=(filter1.sort=='newest')) Mới nhất
+      option(value="oldest" selected=(filter1.sort=='oldest')) Cũ nhất
+      option(value="title_asc" selected=(filter1.sort=='title_asc')) Tiêu đề A → Z
+      option(value="title_desc" selected=(filter1.sort=='title_desc')) Tiêu đề Z → A
+
+  // Buttons
+  div(style="display:flex; gap:10px;")
+
+    button#applyExamFilter(
+      type="button"
+      style="padding:10px 15px; border:none; border-radius:6px; background:#007bff; color:white; font-weight:bold; cursor:pointer;"
+    )
+      | Áp dụng
+
+    button#resetExamFilter(
+      type="button"
+      style="padding:10px 15px; border:none; border-radius:6px; background:#dc3545; color:white; font-weight:bold; cursor:pointer;"
+    )
+      | Reset

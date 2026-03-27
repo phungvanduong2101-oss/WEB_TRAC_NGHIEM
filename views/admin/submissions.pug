@@ -1,0 +1,60 @@
+//- views/admin/submissions.pug
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        title Quản lý bài làm
+        link(rel="stylesheet", href="/admin/assets/css/style.css")
+    body
+        - var page = 'submissions' 
+        - const q = filter
+        .layout
+            include ../partials/sidebar-admin
+            .main
+                include ../partials/header-admin
+                .content-column
+                    .top-bar
+                        include ../partials/partialsSubmit/filterSubmit
+                    .table-wrapper
+                        table
+                            thead
+                                tr
+                                    th Id bài làm
+                                    th Tên
+                                    th Đề thi
+                                    th Điểm 
+                                    th Ngày làm
+                                    th Thao tác
+                            tbody  
+                                if !submissions || submissions.length === 0
+                                    tr
+                                    td(colspan="6" style="text-align:center; padding:16px; color:#666;")
+                                        | Không có dữ liệu
+                                else
+                                    each attempt in submissions
+                                        - const userName = attempt.User?.display_name || attempt.User?.name || 'NULL'
+                                        - const examTitle = attempt.Exam?.title || 'NULL'
+                                        - const scoreStr = (attempt.score === null || attempt.score === undefined) ? '' : attempt.score
+                                        - const submittedAt = attempt.submitted_at ? new Date(attempt.submitted_at).toLocaleString('vi-VN') : ''
+                                        tr
+                                            td #{attempt.id}
+                                            td(style="width:18%") #{userName}
+                                            td(style="width:30%") #{examTitle}
+                                            td #{scoreStr}
+                                            td #{submittedAt}
+                                            td
+                                                a.btn-detail(
+                                                    href=`/ket-qua-chi-tiet?exam_attemp_id=${attempt.id}` 
+                                                    style="text-decoration:none;"
+                                                ) Xem chi tiết
+                        if totalPages > 1
+                            nav.pagination
+                                if currentPage > 1
+                                   a.prev(href=`/admin/submissions?page=${currentPage - 1}&${q}`) Trước
+
+                                span.page-info(style="color:black") #{currentPage} / #{totalPages}
+
+                                if currentPage < totalPages
+                                   a.next(href=`/admin/submissions?page=${currentPage + 1}&${q}`) Sau
+
+        script(src="/admin/assets/js/examAttempt.js")

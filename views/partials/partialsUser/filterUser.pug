@@ -1,0 +1,73 @@
+div(
+  style="background:#F0F0F0; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); display:flex; flex-wrap:wrap; gap:15px; align-items:flex-end;"
+)
+  // Search
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Tìm kiếm
+    input#searchInput(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:180px;"
+      placeholder="Email hoặc tên..."
+      type="text" 
+      value=filter1.keyword || ''
+    )
+
+  // Role
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Vai trò
+    select#roleSelect(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:150px;"
+    )
+      option(value="") -- Tất cả --
+      option(value="admin" selected=(filter1.role === 'admin' ? true : false)) Admin
+      option(value="user" selected=(filter1.role === 'user' ? true : false)) User
+
+  // Status
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Trạng thái
+    select#statusSelect(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:150px;"
+    )
+      option(value="") -- Tất cả --
+      option(value="active" selected=(filter1.status === 'active' ? true : false)) Active
+      option(value="locked" selected=(filter1.status === 'locked' ? true : false)) Locked
+
+  // Date From
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Từ ngày
+    input#dateFrom(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc;"
+      type="date"
+      value=filter1.dateFrom || ''
+    )
+
+  // Date To
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Đến ngày
+    input#dateTo(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc;"
+      type="date"
+      value=filter1.dateTo || ''
+    )
+
+  // Sort
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Sắp xếp
+    select#sortSelect(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:170px;"
+    )
+      option(value="newest" selected=(filter1.sort === 'newest')) Mới nhất
+      option(value="oldest" selected=(filter1.sort === 'oldest')) Cũ nhất
+      option(value="email_asc" selected=(filter1.sort === 'email_asc')) Email A → Z
+      option(value="email_desc" selected=(filter1.sort === 'email_desc')) Email Z → A
+
+  // Buttons
+  div(style="display:flex; gap:10px;")
+    button#applyFilterBtn(
+      style="padding:10px 15px; border:none; border-radius:6px; background:#007bff; color:white; font-weight:bold; cursor:pointer;"
+      type="button"
+    ) Áp dụng
+
+    button#resetFilterBtn(
+      style="padding:10px 15px; border:none; border-radius:6px; background:#dc3545; color:white; font-weight:bold; cursor:pointer;"
+      type="button"
+    ) Reset

@@ -1,0 +1,50 @@
+//- views/admin/dashboard.pug
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        title Admin Dashboard - Thống kê
+        link(rel="stylesheet", href="/admin/assets/css/style.css")
+    body
+        - var page = 'dashboard'
+        .layout
+            include ../partials/sidebar-admin
+            .main
+                include ../partials/header-admin
+                .content-column
+                    .overview-container
+                        .overview-grid
+                            .overview-card.users
+                                h4 👤 Tổng người dùng
+                                .overview-number #{totalUser}
+                            .overview-card.subjects
+                                h4 📚 Tổng môn học
+                                .overview-number #{totalSubject}
+                            .overview-card.exams
+                                h4 📝 Tổng đề thi
+                                .overview-number #{totalExam}
+                            .overview-card.submissions
+                                h4 ✅ Bài làm đã nộp
+                                .overview-number #{totalAttempt}
+                    .dashboard-bottom
+                        .card
+                            h3 Lượt làm bài gần đây
+                            table
+                                thead
+                                        tr
+                                            th(style="width:20%;text-align:center") Người dùng
+                                            th(style="width:40%;text-align:center") Đề thi
+                                            th(style="width:30%;text-align:center") Điểm
+                                            th(style="width:10%;text-align:center") Thời gian
+                                tbody
+                                    each attempt in recentAttempts 
+                                        tr
+                                            td(style="width:20%;text-align:center")= attempt.User ? attempt.User.display_name : ' '
+                                            td(style="width:40%;text-align:center") #{attempt.Exam.title}
+                                            td(style="width:30%;text-align:center") #{attempt.score}
+                                            td(style="width:10%;text-align:center") #{new Date(attempt.submitted_at).toLocaleString('vi-VN')}
+                        .card
+                            h3 Top đề thi nhiều lượt làm
+                            ul.top-list
+                                each exam in topExams 
+                                  li #{exam.title} - #{exam.attempt_count} lượt

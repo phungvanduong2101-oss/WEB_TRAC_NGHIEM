@@ -1,0 +1,14 @@
+#detailModal.modal
+            .modal-content(style="min-width:600px;")
+                h3 Chi tiết báo cáo
+                div(style="padding: 0 15px 15px; display:flex; flex-direction:column; gap:8px;")
+                    label#detailReportId 
+                    label#detailUserId 
+                    label#detailExamId 
+                    label Nội dung:
+                    textarea#detailContent(rows="4", style="width:100%;", readonly)
+                    label Trạng thái: #[span#detailStatus]
+                    label Ngày tạo: #[span#detailCreated]
+                    div(style="margin-top:20px; text-align:right; display:flex; gap:10px; justify-content:flex-end;")
+                        button.btn-edit#markResolved resolved
+                        button.btn-delete#closeDetail Đóng 

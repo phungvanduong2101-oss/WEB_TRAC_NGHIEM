@@ -1,0 +1,84 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    title Thi thử
+    link(
+      href="../../client/assets/css/style.css" 
+      rel="stylesheet"
+      ) 
+    link(
+      rel="stylesheet" 
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      )
+    script(src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js")
+  body
+    // HEADER 
+    include ../partials/header.pug 
+    main
+      // LÀM BÀI
+      .container-lam-bai 
+        h2.title-lam-bai #{exam.title}
+        p.info-lam-bai(data-duration=exam.duration_minutes) Thời gian: #{exam.duration_minutes} phút | Số câu: #{exam.total_questions}
+        .content-lam-bai 
+          .pdf-box(style="display:none") 
+            .pdf-container(data-pdf=`${exam.pdf_url}`) 
+              // PDF render o dây 
+          button#startBtn.btn-start(type="button") Bắt đầu làm bài
+          .question-box
+            h3 Phiếu trả lời
+            .timer
+              | Thời gian:
+              span#time 90:00
+            #questionList.question-list(data-total=exam.total_questions 
+                                        data-exam-id=exam.id ) 
+              - for (let i = 1; i <= exam.total_questions; i++)
+                  button.question-btn(
+                    type="button"
+                    data-index=i
+                    class=(
+                      i === 1 ? 'active' : ''
+                    )
+                  ) #{i}
+            h4 Chọn đáp án:
+            .answer-radios
+                label
+                  input(
+                    value="A" 
+                    name="answer" 
+                    type="radio"
+                    )
+                  | A
+                label
+                  input(
+                    value="B" 
+                    name="answer" 
+                    type="radio"
+                    )
+                  | B
+                label
+                  input(
+                    value="C" 
+                    name="answer" 
+                    type="radio"
+                    )
+                  | C
+                label
+                  input(
+                    value="D" 
+                    name="answer" 
+                    type="radio"
+                    )
+                  | D 
+            button#openSubmitModal.btn-submit(type="button") Nộp bài
+      // MODAL XÁC NHẬN NỘP
+      #submitModal.submit-modal(style="display:none")
+        .submit-content
+          h3 Bạn có chắc muốn nộp bài?
+          p Bạn sẽ không thể thay đổi đáp án sau khi nộp.
+          .submit-actions
+            button#cancelSubmit.btn-cancel-nop-bai(type="button") Huỷ
+            button#confirmSubmit.btn-confirm-nop-bai(type="button") Nộp bài
+    // FOOTER 
+    include ../partials/footer.pug
+    script(src="../../client/assets/js/lam-bai.js")

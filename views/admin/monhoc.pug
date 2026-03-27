@@ -1,0 +1,60 @@
+//- views/admin/monhoc.pug
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        title Quản lý môn học
+        link(rel="stylesheet", href="/admin/assets/css/style.css")
+    body
+        - var page = 'monhoc' 
+        - const q = filter
+        .layout
+            include ../partials/sidebar-admin
+            .main
+                include ../partials/header-admin
+                .content-column
+                    .top-bar
+                        include ../partials/partialsSubject/filterSubject
+                        button.btn-add Thêm
+                    .table-wrapper
+                        table
+                            thead
+                                tr
+                                    th id
+                                    th Tên môn học
+                                    th Ngày tạo 
+                                    th Người tạo
+                                    th Thao tác
+                            tbody  
+                                each subject in subjects
+                                    tr
+                                        td #{subject.id}
+                                        td #{subject.name}
+                                        td #{subject.created_at.toLocaleDateString('vi-VN')}
+                                        td #{subject.created_by}
+                                        td
+                                            button.btn-edit(data-id=subject.id) Sửa
+                                            button.btn-delete(data-id=subject.id) Xóa
+                        
+                        if totalPages > 1
+                                nav.pagination
+                                    if currentPage > 1
+                                        a.prev(href=`/admin/monhoc?page=${currentPage - 1}&${q}`) Trước
+                                    - for (var i = 1; i <= totalPages; i++)
+                                        if i === currentPage
+                                          span.page.current= i
+                                        else
+                                           a.page(href=`/admin/monhoc?page=${i}&${q}`)= i
+                                    if currentPage < totalPages
+                                        a.next(href=`/admin/monhoc?page=${currentPage + 1}&${q}`) Sau
+
+        // ================= MODAL THÊM MÔN HỌC =================
+        include ../partials/partialsSubject/addFormSubject.pug
+
+        // ================= MODAL XÁC NHẬN XÓA =================
+        include ../partials/partialsSubject/deleteFormSubject.pug
+
+        // ================= MODAL SỬA MÔN HỌC =================
+        include ../partials/partialsSubject/editFormSubject.pug
+
+        script(src="/admin/assets/js/monhoc.js")

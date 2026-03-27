@@ -1,0 +1,43 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    title Trang cá nhân
+    link(
+      href="../../client/assets/css/style.css" 
+      rel="stylesheet"
+      ) 
+    link(
+      rel="stylesheet" 
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      )
+  body.profile-page
+    // header
+    include ../partials/header.pug 
+    main
+      .container
+        h1#welcome Chào mừng, #{user.name}!
+        p.subtitle Theo dõi tiến độ và quản lý các bài thi của bạn
+        .stats
+          .card
+            #totalExam.number #{totalAttempts}
+            .label Đề đã làm 
+          .card
+            .label-big Điểm trung bình
+            #avgScore.score #{avgScore}
+        .history
+          h3 Lịch sử thi
+          table
+            thead
+              tr
+                th Tên bài thi
+                th Điểm
+                th Ngày
+                th Thao tác
+            tbody#historyBody
+    
+          nav.pagination
+
+    // footer
+    include ../partials/footer.pug
+    script(src="../../client/assets/js/profile.js")

@@ -1,0 +1,83 @@
+div(
+  style="background:#F0F0F0; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); display:flex; flex-wrap:wrap; gap:15px; align-items:flex-end;"
+)
+
+  // Search (name / email / id)
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Tìm kiếm
+    input#attemptSearch(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:200px;"
+      placeholder="Tên, email hoặc ID người làm..."
+      type="text"
+    )
+
+  // User
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Người làm
+    select#userFilter(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:180px;"
+    )
+      option(value="") -- Tất cả --
+
+  // Exam
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Đề thi
+    select#examFilter(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:200px;"
+    )
+      option(value="") -- Tất cả --
+
+  // Score Min
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Điểm từ
+    input#scoreMin(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:120px;"
+      type="number" step="0.01" min="0" placeholder="0"
+    )
+
+  // Score Max
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Đến
+    input#scoreMax(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:120px;"
+      type="number" step="0.01" min="0" placeholder="100"
+    )
+
+  // Date From
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Từ ngày
+    input#attemptDateFrom(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc;"
+      type="date"
+    )
+
+  // Date To
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Đến ngày
+    input#attemptDateTo(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc;"
+      type="date"
+    )
+
+  // Sort
+  div(style="display:flex; flex-direction:column;")
+    label(style="font-weight:bold; margin-bottom:5px;") Sắp xếp
+    select#sortAttempt(
+      style="padding:8px; border-radius:6px; border:1px solid #ccc; width:170px;"
+    )
+      option(value="newest") Mới nhất
+      option(value="oldest") Cũ nhất
+      option(value="score_desc") Điểm cao → thấp
+      option(value="score_asc") Điểm thấp → cao
+
+  // Buttons
+  div(style="display:flex; gap:10px;")
+    button#applyAttemptFilter(
+      type="button"
+      style="padding:10px 15px; border:none; border-radius:6px; background:#007bff; color:white; font-weight:bold; cursor:pointer;"
+    ) Áp dụng
+
+    button#resetAttemptFilter(
+      type="button"
+      style="padding:10px 15px; border:none; border-radius:6px; background:#dc3545; color:white; font-weight:bold; cursor:pointer;"
+    ) Reset

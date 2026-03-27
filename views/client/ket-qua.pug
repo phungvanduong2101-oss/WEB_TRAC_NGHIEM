@@ -1,0 +1,27 @@
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    title Kết quả bài thi
+    link(
+      href="../../client/assets/css/style.css" 
+      rel="stylesheet"
+      ) 
+    link(
+      rel="stylesheet" 
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+      )
+  body
+    include ../partials/header.pug 
+    main
+      .result-page
+        .result-container
+          h2 Kết quả bài thi
+          .result-score #{data.exam_attempt.score}
+          .result-actions
+            button.btn-retry(onclick=`location.href='/lam-bai?examId=${data.exam.id}'` style="color:white") Làm lại
+            button.btn-answer(onclick=`location.href='/ket-qua-chi-tiet?exam_attemp_id=${data.exam_attempt.id}'` style="color:white") Xem đáp án
+            button.btn-back(onclick=`location.href='/all'` style="color:white") Quay lại
+    // FOOTER 
+    include ../partials/footer.pug
+    script(src="../../client/assets/js/ket-qua.js")

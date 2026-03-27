@@ -1,0 +1,46 @@
+#examModal.modal
+    .modal-content
+        h2(style="padding:15px;") Thêm đề thi
+        .modal-body
+            // LEFT
+            .form-section
+                label Mã môn
+                select#subjectSelect
+                label Tiêu đề
+                input#title(
+                    value=""
+                    type="text"
+                )
+                label File pdf
+                input#pdfInput(
+                    accept="application/pdf"
+                    type="file"
+                )
+                label Số câu
+                input#questionCount(
+                    min="1"
+                    value="0"
+                    type="number"
+                )
+                label Số phút
+                input#time(
+                    value="60"
+                    type="number"
+                )
+                label Trạng thái
+                select#status
+                    option(value="published") Published
+                    option(value="hidden") Hidden
+                label Đáp án
+                #answerBox.answer-box
+                .modal-buttons(style="margin-top:15px;")
+                    button#confirmAdd(
+                    style="background:#4CAF50;color:white;border:none;padding:8px 14px;border-radius:4px;cursor:pointer;"
+                    ) Xác nhận
+
+                    button#cancelAdd(
+                    style="background:#e74c3c;color:white;border:none;padding:8px 14px;border-radius:4px;cursor:pointer;margin-left:8px;"
+                    ) Hủy
+            // RIGHT
+            .preview-section
+             iframe#pdfPreview.pdf-preview 

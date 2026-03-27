@@ -1,0 +1,9 @@
+//- views/partials/header-admin.pug
+.header
+    .auth
+        .user-dropdown
+            img.user-avatar(src=user.avatar alt="avatar")
+            button.user-name(type="button", aria-haspopup="true", aria-expanded="false") #{user.name}
+            .dropdown-menu(role="menu")
+                a.dropdown-item(href="/logout", role="menuitem") Đăng xuất 
+    script(src="../../client/assets/js/user-dropdown.js")
